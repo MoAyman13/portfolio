@@ -242,6 +242,84 @@ a.project-card:hover .project-cta .arrow { transform: translate(3px, -3px); }
 .isa-stack .hl { background: var(--teal-soft); border-color: #A9E3D8; }
 .isa-stack .bridge { text-align: center; justify-content: center; color: var(--teal-dark); font-weight: 700; background: none; border: none; padding: 0; }
 
+/* Deployed (private) project cards */
+.project-card.is-deployed .status-badge { background: var(--teal-soft); color: #0B6E5F; border-color: #A9E3D8; }
+.project-card[id], .arch { scroll-margin-top: 96px; }
+.project-card:target { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(19, 179, 154, .25), var(--shadow-lg); }
+
+/* Coder Control cycle strip */
+.loop { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .25rem 0 1.25rem; font-size: .78rem; font-weight: 600; counter-reset: step; }
+.loop li { padding: .35rem .65rem; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); color: var(--navy); }
+.loop li:not(:last-child):not(.ok)::after { content: "→"; margin-left: .5rem; color: var(--teal); }
+.loop li.ok { background: var(--teal-soft); border-color: #A9E3D8; color: #0B6E5F; }
+.loop li.stop { background: #FDECEC; border-color: #F3C2C2; color: #9B1C1C; flex-basis: 100%; text-align: center; }
+.loop li.stop::before { content: "✕ "; }
+
+/* ---------- Architecture map (ISA-95) ---------- */
+.arch {
+  margin: 0 0 2.75rem; background: var(--navy); color: #C9D6E8; border-radius: var(--radius);
+  padding: 2rem; box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+  background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 18px 18px;
+}
+.arch-cap { display: grid; grid-template-columns: 1fr auto; gap: .5rem 2rem; align-items: end; margin-bottom: 1.5rem; }
+.arch-cap h3 { color: #fff; font-size: 1.3rem; margin: 0; }
+.arch-cap p { margin: 0; font-size: .93rem; max-width: 620px; grid-column: 1; }
+.arch-legend { list-style: none; display: flex; gap: 1rem; flex-wrap: wrap; font-size: .78rem; grid-column: 2; grid-row: 1 / span 2; }
+.arch-legend li { display: flex; align-items: center; gap: .4rem; }
+.sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.sw-proj { background: var(--teal); }
+.sw-next { border: 2px dashed var(--amber); }
+.sw-sys { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); }
+
+.arch-body { display: grid; grid-template-columns: 34px minmax(0, 1fr) 190px; gap: 1rem; align-items: stretch; }
+.arch-flow { display: flex; flex-direction: column; justify-content: space-between; align-items: center; position: relative; }
+.arch-flow::before { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--amber), var(--teal)); opacity: .6; }
+.arch-flow span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .72rem; font-weight: 600; letter-spacing: .04em; background: var(--navy); padding: .4rem 0; position: relative; white-space: nowrap; }
+.arch-flow span:first-child { color: var(--amber); transform: none; }
+.arch-flow span:last-child { color: var(--teal); }
+
+.arch-stack { display: grid; }
+.arch-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 1rem; align-items: center; padding: .9rem 1rem; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+.arch-row.lv4 { border-left: 4px solid #6C8EBF; }
+.arch-row.lv3 { border-left: 4px solid var(--teal); }
+.arch-row.lv2 { border-left: 4px solid #4FC3B0; }
+.arch-row.lv1 { border-left: 4px solid #5B9BD5; }
+.arch-row.lv0 { border-left: 4px solid var(--amber); }
+.arch-label { display: flex; flex-direction: column; line-height: 1.25; }
+.arch-label .lvl { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8FA6C4; }
+.arch-label b { color: #fff; font-size: .95rem; }
+.arch-label small { color: #8FA6C4; font-size: .76rem; }
+.arch-lane { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+.arch-link { display: flex; justify-content: center; position: relative; height: 34px; align-items: center; }
+.arch-link::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: repeating-linear-gradient(var(--teal) 0 5px, transparent 5px 9px); }
+.arch-link span { position: relative; font-size: .72rem; font-weight: 700; color: var(--teal); background: var(--navy); border: 1px solid rgba(19,179,154,.45); border-radius: 999px; padding: .15rem .7rem; }
+
+.node { display: flex; flex-direction: column; padding: .55rem .85rem; border-radius: 8px; line-height: 1.25; font-size: .85rem; min-width: 150px; flex: 1 1 150px; max-width: 260px; }
+.node b { font-weight: 700; }
+.node small { font-size: .74rem; opacity: .8; }
+.node.sys { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #DCE6F2; }
+.node.proj { background: var(--teal); color: #fff; border: 1px solid var(--teal); box-shadow: 0 4px 14px rgba(19,179,154,.3); transition: transform .15s, box-shadow .15s; }
+.node.next { border: 2px dashed var(--amber); color: #FFD98A; background: rgba(244,163,0,.08); }
+a.node:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(19,179,154,.45); }
+a.node.next:hover { box-shadow: 0 6px 20px rgba(244,163,0,.3); }
+
+.arch-side { max-width: none; justify-content: center; align-self: center; min-height: 60%; text-align: center; gap: .4rem; position: relative; background: linear-gradient(180deg, var(--teal), var(--teal-dark)); }
+.arch-side::before { content: "Spans all levels"; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+
+@media (max-width: 960px) {
+  .arch-body { grid-template-columns: minmax(0, 1fr); }
+  .arch-flow { display: none; }
+  .arch-side { order: -1; }
+  .arch-cap { grid-template-columns: 1fr; }
+  .arch-legend { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 640px) {
+  .arch { padding: 1.25rem; }
+  .arch-row { grid-template-columns: 1fr; gap: .6rem; }
+  .node { max-width: none; }
+}
+
 /* ---------- Pillars ---------- */
 .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 @media (max-width: 960px) { .pillars { grid-template-columns: 1fr; } }

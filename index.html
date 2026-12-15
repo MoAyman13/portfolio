@@ -61,14 +61,82 @@
     <section class="section" id="projects">
       <div class="container">
         <div class="section-head reveal">
-          <span class="kicker">Published work</span>
+          <span class="kicker">Projects</span>
           <h2>Applications built for the shop floor</h2>
-          <p>Each tool solves a real operational problem and maps to a phase of the transformation roadmap: assess, stabilise, connect, digitise.</p>
+          <p>Each tool solves a real operational problem and maps to a phase of the transformation roadmap: assess, stabilise, connect, digitise. Together they cover the automation pyramid from the sensor to the ERP.</p>
         </div>
+
+        <!-- Architecture map: where each project sits in the ISA-95 stack -->
+        <figure class="arch reveal" aria-labelledby="arch-title">
+          <figcaption class="arch-cap">
+            <h3 id="arch-title">The full picture</h3>
+            <p>Where each project sits in the ISA-95 automation pyramid. Orders flow down from the ERP, machine data flows back up. Select a project to jump to it.</p>
+            <ul class="arch-legend" aria-label="Legend">
+              <li><span class="sw sw-proj"></span>My project</li>
+              <li><span class="sw sw-next"></span>In development</li>
+              <li><span class="sw sw-sys"></span>Existing plant system</li>
+            </ul>
+          </figcaption>
+
+          <div class="arch-body">
+            <div class="arch-flow" aria-hidden="true"><span>Orders &amp; master data ↓</span><span>↑ Machine data &amp; status</span></div>
+
+            <div class="arch-stack">
+              <div class="arch-row lv4">
+                <div class="arch-label"><span class="lvl">Level 4</span><b>Business planning</b><small>ERP</small></div>
+                <div class="arch-lane">
+                  <span class="node sys"><b>SAP ERP</b><small>Process orders · materials · BOM</small></span>
+                </div>
+              </div>
+              <div class="arch-link"><span>SAP RFC · REST API</span></div>
+
+              <div class="arch-row lv3">
+                <div class="arch-label"><span class="lvl">Level 3</span><b>Manufacturing operations</b><small>MES / MOM</small></div>
+                <div class="arch-lane">
+                  <a class="node proj" href="#imms"><b>IMMS</b><small>Order execution · ERP bridge</small></a>
+                  <a class="node proj" href="#shopfloor"><b>Shop Floor Data Gathering</b><small>OEE · loss tree · waste</small></a>
+                  <a class="node next" href="#connectivity"><b>MES connectivity layer</b><small>In development</small></a>
+                </div>
+              </div>
+              <div class="arch-link"><span>OPC UA</span></div>
+
+              <div class="arch-row lv2">
+                <div class="arch-label"><span class="lvl">Level 2</span><b>Supervisory control</b><small>SCADA · HMI · OPC server</small></div>
+                <div class="arch-lane">
+                  <a class="node proj" href="#coder-control"><b>Coder Control</b><small>Automatic coder set-up &amp; checks</small></a>
+                  <span class="node sys"><b>Kepware OPC UA server</b><small>Tag gateway</small></span>
+                  <span class="node sys"><b>SCADA / HMI</b><small>Alarms · operator screens</small></span>
+                </div>
+              </div>
+              <div class="arch-link"><span>Ethernet · TCP/IP · S7</span></div>
+
+              <div class="arch-row lv1">
+                <div class="arch-label"><span class="lvl">Level 1</span><b>Direct control</b><small>PLC · devices</small></div>
+                <div class="arch-lane">
+                  <span class="node sys"><b>PLCs</b><small>Siemens S7 · line control</small></span>
+                  <span class="node sys"><b>Inkjet coders</b><small>Linx · SmartJet</small></span>
+                  <a class="node proj" href="#barcode"><b>Barcode Verifier</b><small>In-line reject via S7-1200</small></a>
+                </div>
+              </div>
+              <div class="arch-link"><span>Fieldbus · I/O</span></div>
+
+              <div class="arch-row lv0">
+                <div class="arch-label"><span class="lvl">Level 0</span><b>Field</b><small>Sensors &amp; actuators</small></div>
+                <div class="arch-lane">
+                  <span class="node sys"><b>Sensors</b><small>Counters · photo-eyes</small></span>
+                  <span class="node sys"><b>Scanners</b><small>Pack barcodes</small></span>
+                  <span class="node sys"><b>Actuators</b><small>Rejectors · motors</small></span>
+                </div>
+              </div>
+            </div>
+
+            <a class="arch-side node proj" href="#maturity"><b>Digital Maturity Assessment</b><small>Baselines every level before investing in any of them</small></a>
+          </div>
+        </figure>
 
         <div class="projects-grid">
           <!-- 1. Shop floor data gathering -->
-          <a class="project-card reveal" href="https://shopfloordatagatheringapp.fly.dev" target="_blank" rel="noopener noreferrer">
+          <a class="project-card reveal" id="shopfloor" href="https://shopfloordatagatheringapp.fly.dev" target="_blank" rel="noopener noreferrer">
             <div class="project-top">
               <div class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
@@ -89,7 +157,7 @@
           </a>
 
           <!-- 2. Digital maturity -->
-          <a class="project-card reveal" href="https://digitalmaturity.fly.dev" target="_blank" rel="noopener noreferrer">
+          <a class="project-card reveal" id="maturity" href="https://digitalmaturity.fly.dev" target="_blank" rel="noopener noreferrer">
             <div class="project-top">
               <div class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/></svg>
@@ -108,8 +176,67 @@
             <span class="project-cta">Launch app <span class="arrow" aria-hidden="true">↗</span></span>
           </a>
 
-          <!-- 3. Barcode scanner -->
-          <a class="project-card reveal" href="https://barcodescanner.fly.dev" target="_blank" rel="noopener noreferrer">
+          <!-- 3. IMMS (private, deployed on site) -->
+          <article class="project-card is-deployed reveal" id="imms" aria-label="Integrated Manufacturing Management System, deployed in production">
+            <span class="status-badge">Deployed in production</span>
+            <div class="project-top">
+              <div class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="17" width="18" height="4" rx="1"/><path d="M7 5.5h.01M7 12.5h.01"/></svg>
+              </div>
+              <div>
+                <h3>IMMS: Integrated Manufacturing Management System</h3>
+                <span class="project-url">MES layer · SAP ⇄ shop floor</span>
+              </div>
+            </div>
+            <p class="problem">Process orders lived in SAP, but the lines, PLCs and coders had no idea what was running. Every changeover depended on someone setting it up by hand.</p>
+            <p>A plant-floor MES that bridges Level 4 and the line. It pulls process orders, materials and BOM components from SAP over RFC, lets planners activate the right order on each line, and publishes the order and SKU to the PLCs through a Kepware OPC UA server. Background services refresh the order cache, watch SAP availability and trigger every downstream system when the SKU changes. It has role-based access, an event log and a tag-mapping screen, so engineers can maintain it without code changes. Coder Control runs as a module on top of it.</p>
+            <div class="isa-stack" aria-label="Systems IMMS connects">
+              <div><b>Level 4</b><span>SAP ERP</span></div>
+              <div class="bridge">⇅ RFC</div>
+              <div class="hl"><b>Level 3</b><span>IMMS</span></div>
+              <div class="bridge">⇅ OPC UA (Kepware)</div>
+              <div><b>Level 1–2</b><span>PLCs, coders, HMI</span></div>
+            </div>
+            <ul class="tags" aria-label="Pillars">
+              <li class="tag p-dt">Digital Transformation</li>
+              <li class="tag p-ia">Industrial Automation</li>
+              <li class="tag">C# · Blazor · SAP RFC · OPC UA · SQL Server</li>
+            </ul>
+            <a class="project-cta" href="/contact">Private code. Ask for a walkthrough <span class="arrow" aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- 4. Coder Control (private, deployed on site) -->
+          <article class="project-card is-deployed reveal" id="coder-control" aria-label="Coder Control, deployed in production">
+            <span class="status-badge">Deployed in production</span>
+            <div class="project-top">
+              <div class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 21h10v-4H7z"/><path d="M17 13h.01"/></svg>
+              </div>
+              <div>
+                <h3>Coder Control</h3>
+                <span class="project-url">Automatic date &amp; batch coding</span>
+              </div>
+            </div>
+            <p class="problem">Date, expiry and batch codes were typed into each inkjet coder by hand at every changeover. One wrong code means rework, a hold or a recall.</p>
+            <p>Every 10 seconds, each coder on every line is checked against the active process order from IMMS. The app selects the message that Quality approved for that SKU, builds the fields (production date, expiry from shelf life, shift, batch, barcodes) and writes them to Linx and SmartJet coders over TCP/IP. If the message can't be found, written or confirmed, it writes a fault to the PLC through OPC UA, and the PLC raises an alarm and stops the line. Batch numbers are validated when the order is assigned, and every fault and warning is logged.</p>
+            <ol class="loop" aria-label="Control cycle, every 10 seconds">
+              <li>Active order</li>
+              <li>Approved message</li>
+              <li>Write fields</li>
+              <li>Verify</li>
+              <li class="ok">Print</li>
+              <li class="stop">Mismatch: line stops</li>
+            </ol>
+            <ul class="tags" aria-label="Pillars">
+              <li class="tag p-ia">Industrial Automation</li>
+              <li class="tag p-mx">Poka-Yoke</li>
+              <li class="tag">C# · TCP/IP · OPC UA</li>
+            </ul>
+            <a class="project-cta" href="/contact">Private code. Ask for a walkthrough <span class="arrow" aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- 5. Barcode scanner -->
+          <a class="project-card reveal" id="barcode" href="https://barcodescanner.fly.dev" target="_blank" rel="noopener noreferrer">
             <div class="project-top">
               <div class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M7 5v14M10 5v14M14 5v14M16 5v14M20 5v14"/></svg>
@@ -129,8 +256,8 @@
             <span class="project-cta">Launch app <span class="arrow" aria-hidden="true">↗</span></span>
           </a>
 
-          <!-- 4. OPC UA / MES connectivity (upcoming, not clickable) -->
-          <article class="project-card is-upcoming reveal" aria-label="Shop Floor Connectivity and MES Integration, in development">
+          <!-- 6. OPC UA / MES connectivity (upcoming, not clickable) -->
+          <article class="project-card is-upcoming reveal" id="connectivity" aria-label="Shop Floor Connectivity and MES Integration, in development">
             <span class="status-badge">In development</span>
             <div class="project-top">
               <div class="project-icon" aria-hidden="true">
@@ -142,7 +269,7 @@
               </div>
             </div>
             <p class="problem">Machine data stays locked in sensors and PLCs, cut off from the MES and from the people who need it.</p>
-            <p>A connectivity layer that links Level 0 (sensors and actuators) and Level 1 (PLCs and controllers) to the MES through OPC UA, giving one standard, secure data model. On top of that, custom applications use the real-time data for live dashboards, automatic loss capture and closed-loop quality.</p>
+            <p>The next step after IMMS: a reusable connectivity layer that links Level 0 (sensors and actuators) and Level 1 (PLCs and controllers) to the MES through OPC UA, giving one standard, secure data model. On top of that, custom applications use the real-time data for live dashboards, automatic loss capture and closed-loop quality.</p>
             <div class="isa-stack" aria-label="ISA-95 levels connected">
               <div class="hl"><b>Level 3</b><span>MES</span></div>
               <div class="bridge">⇅ OPC UA</div>

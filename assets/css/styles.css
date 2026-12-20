@@ -564,3 +564,43 @@ a.node.next:hover { box-shadow: 0 6px 20px rgba(244,163,0,.3); }
   .leadership-grid { grid-template-columns: 1fr; }
   .leadership-card { padding: 1.25rem; }
 }
+
+
+/* ---------- Business intelligence sample dashboard showcase ---------- */
+.bi-showcase { display:grid; grid-template-columns:1.15fr .85fr; gap:1.25rem; align-items:start; }
+.bi-dashboard { min-width:0; padding:1.25rem; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:var(--shadow); }
+.bi-topbar { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-bottom:1rem; border-bottom:1px solid var(--line); color:var(--navy); }
+.bi-topbar>div { display:flex; align-items:center; gap:.6rem; }
+.bi-dot { width:9px; height:9px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 4px var(--teal-soft); }
+.bi-dot.amber { background:var(--amber); box-shadow:0 0 0 4px var(--amber-soft); }
+.bi-period { color:var(--muted); font-size:.62rem; font-weight:800; letter-spacing:.09em; }
+.bi-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; padding:1.1rem 0; }
+.bi-kpis>div { min-width:0; padding:.7rem .6rem; background:#F6F8FB; border-radius:9px; }
+.bi-kpis small,.bi-kpis strong,.bi-kpis em { display:block; }
+.bi-kpis small { color:var(--muted); font-size:.68rem; }
+.bi-kpis strong { color:var(--navy); font-size:clamp(1.05rem,2.4vw,1.55rem); line-height:1.5; }
+.bi-kpis strong span { font-size:.75em; }
+.bi-kpis em { color:var(--teal-dark); font-size:.6rem; font-style:normal; }
+.bi-chart-head { display:flex; justify-content:space-between; gap:.75rem; align-items:center; color:var(--navy); font-size:.82rem; }
+.bi-chart-head span { color:var(--muted); font-size:.68rem; }
+.bi-chart { width:100%; margin-top:.5rem; overflow:visible; }
+.bi-foot { display:flex; gap:1rem; flex-wrap:wrap; color:var(--muted); font-size:.65rem; }
+.bi-key { display:inline-block; width:8px; height:8px; margin-right:.35rem; border-radius:50%; background:var(--teal); }
+.bi-key.target { background:var(--amber); }
+.bi-loss-layout { display:flex; align-items:center; justify-content:space-around; gap:1rem; padding:1.2rem 0; }
+.bi-donut-wrap { width:min(42%,150px); flex:none; }
+.bi-loss-list { flex:1; display:grid; gap:.8rem; }
+.bi-loss-list>div { display:grid; grid-template-columns:10px 1fr auto; gap:.5rem; align-items:center; color:var(--muted); font-size:.72rem; }
+.bi-loss-list b { color:var(--navy); }
+.bi-loss-list i { width:9px; height:9px; border-radius:3px; }
+.loss-a { background:var(--teal); }.loss-b { background:var(--amber); }.loss-c { background:var(--slate); }.loss-d { background:#D7E0EA; }
+.bi-action { display:flex; align-items:center; gap:.7rem; padding:.65rem 0; border-top:1px solid var(--line); }
+.bi-action>span { color:var(--teal-dark); font-size:.7rem; font-weight:800; }
+.bi-action div { flex:1; min-width:0; }
+.bi-action b,.bi-action small { display:block; }
+.bi-action b { color:var(--navy); font-size:.73rem; }
+.bi-action small { color:var(--muted); font-size:.64rem; }
+.bi-action em { padding:.2rem .5rem; border-radius:99px; background:var(--amber-soft); color:#8A5B00; font-size:.62rem; font-style:normal; font-weight:700; }
+.bi-disclaimer { margin:1rem 0 0; color:var(--muted); font-size:.75rem; text-align:center; }
+@media (max-width:850px) { .bi-showcase { grid-template-columns:1fr; } }
+@media (max-width:520px) { .bi-dashboard { padding:.85rem; }.bi-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }.bi-topbar { align-items:flex-start; flex-direction:column; gap:.4rem; }.bi-period { font-size:.58rem; } }

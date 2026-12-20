@@ -618,3 +618,17 @@ a.node.next:hover { box-shadow: 0 6px 20px rgba(244,163,0,.3); }
 .transformation-flow b { color:var(--teal-dark); }
 @media (max-width:900px) { .transformation-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:600px) { .transformation-grid { grid-template-columns:1fr; }.transformation-card { padding:1.15rem; }.transformation-flow { gap:.4rem; font-size:.7rem; } }
+
+
+/* ---------- Transformation pillar to project links ---------- */
+.transformation-work-link {
+  display:inline-flex;
+  margin-top:1rem;
+  padding-top:.75rem;
+  border-top:1px solid var(--line);
+  color:var(--teal-dark);
+  font-size:.78rem;
+  font-weight:700;
+  line-height:1.45;
+}
+.transformation-work-link:hover { color:var(--navy); text-decoration:underline; }

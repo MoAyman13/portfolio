@@ -522,3 +522,45 @@ a.node.next:hover { box-shadow: 0 6px 20px rgba(244,163,0,.3); }
 /* ---------- Reveal on scroll ---------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
+
+
+/* ---------- Manufacturing excellence leadership section ---------- */
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.leadership-card {
+  position: relative;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.leadership-index {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--teal-dark);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.leadership-card h3 { margin: 0 0 .65rem; color: var(--navy); font-size: 1.12rem; }
+.leadership-card p { margin: 0 0 1.1rem; color: var(--muted); line-height: 1.65; }
+.leadership-detail { color: var(--navy-3); font-size: .82rem; font-weight: 700; }
+.leadership-note {
+  margin: 1.5rem 0 0;
+  padding: 1.1rem 1.25rem;
+  border-left: 3px solid var(--teal);
+  background: var(--teal-soft);
+  color: var(--navy);
+  line-height: 1.7;
+}
+@media (max-width: 900px) {
+  .leadership-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .leadership-grid { grid-template-columns: 1fr; }
+  .leadership-card { padding: 1.25rem; }
+}

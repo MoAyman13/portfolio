@@ -604,3 +604,17 @@ a.node.next:hover { box-shadow: 0 6px 20px rgba(244,163,0,.3); }
 .bi-disclaimer { margin:1rem 0 0; color:var(--muted); font-size:.75rem; text-align:center; }
 @media (max-width:850px) { .bi-showcase { grid-template-columns:1fr; } }
 @media (max-width:520px) { .bi-dashboard { padding:.85rem; }.bi-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }.bi-topbar { align-items:flex-start; flex-direction:column; gap:.4rem; }.bi-period { font-size:.58rem; } }
+
+
+/* ---------- End-to-end digital transformation framework ---------- */
+.transformation-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.transformation-card { padding:1.4rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--card); box-shadow:var(--shadow); }
+.transformation-card h3 { margin:.25rem 0 .65rem; font-size:1.08rem; }
+.transformation-card p { color:var(--muted); font-size:.91rem; line-height:1.65; }
+.transformation-card ul { margin:.8rem 0 0; padding-left:1.1rem; color:var(--navy-3); font-size:.8rem; }
+.transformation-card li { margin:.35rem 0; }
+.transformation-flow { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.65rem; margin-top:1.5rem; padding:1rem; border:1px solid var(--line); border-radius:var(--radius); background:#fff; color:var(--navy); font-size:.78rem; font-weight:700; }
+.transformation-flow span { padding:.35rem .65rem; border-radius:999px; background:var(--teal-soft); }
+.transformation-flow b { color:var(--teal-dark); }
+@media (max-width:900px) { .transformation-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) { .transformation-grid { grid-template-columns:1fr; }.transformation-card { padding:1.15rem; }.transformation-flow { gap:.4rem; font-size:.7rem; } }

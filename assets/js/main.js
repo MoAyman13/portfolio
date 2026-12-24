@@ -20,6 +20,26 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  // Project screenshots open enlarged; without <dialog> support the link opens the image itself.
+  var shots = document.querySelectorAll('[data-shot]');
+  if (shots.length && window.HTMLDialogElement) {
+    var dialog = document.createElement('dialog');
+    dialog.className = 'shot-dialog';
+    dialog.innerHTML = '<img alt=""><button type="button" aria-label="Close">×</button>';
+    document.body.appendChild(dialog);
+    dialog.addEventListener('click', function () { dialog.close(); });
+    shots.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        var img = dialog.querySelector('img');
+        img.src = link.href;
+        img.alt = link.querySelector('img').alt;
+        dialog.showModal();
+      });
+    });
+  }
+
   var items = document.querySelectorAll('.reveal');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!('IntersectionObserver' in window) || reduce) {

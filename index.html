@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -220,7 +220,7 @@
 
         <div class="projects-grid">
           <!-- 1. Digital maturity -->
-          <a class="project-card reveal" id="maturity" href="https://digitalmaturity.fly.dev" target="_blank" rel="noopener noreferrer">
+          <article class="project-card is-live reveal" id="maturity">
             <div class="project-top">
               <div class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/></svg>
@@ -230,17 +230,23 @@
                 <span class="project-url">digitalmaturity.fly.dev</span>
               </div>
             </div>
+            <figure class="project-shot">
+              <a href="/assets/img/projects/digital-maturity.webp" data-shot aria-label="Enlarge screenshot: Digital Maturity Assessment">
+                <img src="/assets/img/projects/digital-maturity.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Assessment results: overall score of 2.6 out of 5, the question list, and a radar chart comparing the factory with its industry benchmark">
+              </a>
+              <figcaption>Sample data. Company details removed.</figcaption>
+            </figure>
             <p class="problem">Digital programmes often start with technology instead of a clear baseline of where the factory really stands.</p>
             <p>A structured self-assessment across 8 dimensions and 30 questions, scored on a 6-level scale from manual and paper-based up to adaptive, self-optimising operations. It benchmarks results by industry and turns gaps into a prioritised starting point for the roadmap. Available in English and Arabic.</p>
             <ul class="tags" aria-label="Pillars">
               <li class="tag p-dt">Digital Transformation</li>
               <li class="tag">Strategy · Benchmarking</li>
             </ul>
-            <span class="project-cta">Launch app <span class="arrow" aria-hidden="true">↗</span></span>
-          </a>
+            <a class="project-cta" href="https://digitalmaturity.fly.dev" target="_blank" rel="noopener noreferrer">Launch app <span class="arrow" aria-hidden="true">↗</span></a>
+          </article>
 
           <!-- 2. Shop floor data gathering -->
-          <a class="project-card reveal" id="shopfloor" href="https://shopfloordatagatheringapp.fly.dev" target="_blank" rel="noopener noreferrer">
+          <article class="project-card is-live reveal" id="shopfloor">
             <div class="project-top">
               <div class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
@@ -250,6 +256,12 @@
                 <span class="project-url">shopfloordatagatheringapp.fly.dev</span>
               </div>
             </div>
+            <figure class="project-shot">
+              <a href="/assets/img/projects/shop-floor-dashboard.webp" data-shot aria-label="Enlarge screenshot: Shop Floor Data Gathering">
+                <img src="/assets/img/projects/shop-floor-dashboard.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Dashboard with module list and status cards for shift handover, waste and scrap, and maintenance by line">
+              </a>
+              <figcaption>Sample data. Company details removed.</figcaption>
+            </figure>
             <p class="problem">Shift results and losses lived on paper, so OEE was late, disputed and hard to act on.</p>
             <p>A digital shift handover. Operators log production runs, allocate every lost minute to a structured loss tree, and record material waste against the BOM. Loss lines that need sign-off go through Planning and Supervisor approval. The KPIs (OEE, GE, CU, AU) are calculated automatically, with a full audit trail.</p>
             <ul class="tags" aria-label="Pillars">
@@ -257,8 +269,8 @@
               <li class="tag p-dt">Digital Transformation</li>
               <li class="tag">Django · PostgreSQL · HTMX</li>
             </ul>
-            <span class="project-cta">Launch app <span class="arrow" aria-hidden="true">↗</span></span>
-          </a>
+            <a class="project-cta" href="https://shopfloordatagatheringapp.fly.dev" target="_blank" rel="noopener noreferrer">Launch app <span class="arrow" aria-hidden="true">↗</span></a>
+          </article>
 
           <!-- 3. IMMS (private, deployed on site) -->
           <article class="project-card is-deployed reveal" id="imms" aria-label="Integrated Manufacturing Management System, deployed in production">
@@ -272,6 +284,12 @@
                 <span class="project-url">MES layer · SAP ⇄ shop floor</span>
               </div>
             </div>
+            <figure class="project-shot">
+              <a href="/assets/img/projects/imms-process-orders.webp" data-shot aria-label="Enlarge screenshot: IMMS process orders">
+                <img src="/assets/img/projects/imms-process-orders.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Process order page listing the orders running on each line with completion bars, and all released orders ready to assign">
+              </a>
+              <figcaption>Sample data. Company details removed.</figcaption>
+            </figure>
             <p class="problem">Process orders lived in SAP, but the lines, PLCs and coders had no idea what was running. Every changeover depended on someone setting it up by hand.</p>
             <p>A plant-floor MES that bridges Level 4 and the line. It pulls process orders, materials and BOM components from SAP over RFC, lets planners activate the right order on each line, and publishes the order and SKU to the PLCs through a Kepware OPC UA server. Background services refresh the order cache, watch SAP availability and trigger every downstream system when the SKU changes. It has role-based access, an event log and a tag-mapping screen, so engineers can maintain it without code changes. Coder Control runs as a module on top of it.</p>
             <div class="isa-stack" aria-label="Systems IMMS connects">
@@ -301,6 +319,12 @@
                 <span class="project-url">Automatic date &amp; batch coding</span>
               </div>
             </div>
+            <figure class="project-shot">
+              <a href="/assets/img/projects/coder-control.webp" data-shot aria-label="Enlarge screenshot: Coder Control">
+                <img src="/assets/img/projects/coder-control.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Coder page for one line showing the running order, the status of the unit and case coders, and the date, batch and barcode data being printed">
+              </a>
+              <figcaption>Sample data. Company details removed.</figcaption>
+            </figure>
             <p class="problem">Date, expiry and batch codes were typed into each inkjet coder by hand at every changeover. One wrong code means rework, a hold or a recall.</p>
             <p>Every 10 seconds, each coder on every line is checked against the active process order from IMMS. The app selects the message that Quality approved for that SKU, builds the fields (production date, expiry from shelf life, shift, batch, barcodes) and writes them to Linx and SmartJet coders over TCP/IP. If the message can't be found, written or confirmed, it writes a fault to the PLC through OPC UA, and the PLC raises an alarm and stops the line. Batch numbers are validated when the order is assigned, and every fault and warning is logged.</p>
             <ol class="loop" aria-label="Control cycle, every 10 seconds">
@@ -320,7 +344,7 @@
           </article>
 
           <!-- 5. Barcode scanner -->
-          <a class="project-card reveal" id="barcode" href="https://barcodescanner.fly.dev" target="_blank" rel="noopener noreferrer">
+          <article class="project-card is-live reveal" id="barcode">
             <div class="project-top">
               <div class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M7 5v14M10 5v14M14 5v14M16 5v14M20 5v14"/></svg>
@@ -330,6 +354,12 @@
                 <span class="project-url">barcodescanner.fly.dev</span>
               </div>
             </div>
+            <figure class="project-shot">
+              <a href="/assets/img/projects/barcode-verifier.webp" data-shot aria-label="Enlarge screenshot: Barcode Verifier">
+                <img src="/assets/img/projects/barcode-verifier.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Verifier page showing a barcode mismatch, good and bad counts, and the PLC reject outputs switched on">
+              </a>
+              <figcaption>Sample data. Company details removed.</figcaption>
+            </figure>
             <p class="problem">Cross-packing (the wrong product in the wrong pack) leads to customer complaints and costly recalls.</p>
             <p>Every pack is scanned in-line and compared with the product selected for the run. On a mismatch, the app pulses an output on a Siemens S7-1200 PLC to reject or stop, turning a quality risk into an automated, error-proofed check. Runs as a web app or a desktop app, with a public demo mode.</p>
             <ul class="tags" aria-label="Pillars">
@@ -337,8 +367,8 @@
               <li class="tag p-mx">Poka-Yoke</li>
               <li class="tag">Python · S7-1200</li>
             </ul>
-            <span class="project-cta">Launch app <span class="arrow" aria-hidden="true">↗</span></span>
-          </a>
+            <a class="project-cta" href="https://barcodescanner.fly.dev" target="_blank" rel="noopener noreferrer">Launch app <span class="arrow" aria-hidden="true">↗</span></a>
+          </article>
 
           <!-- 6. OPC UA / MES connectivity (upcoming, not clickable) -->
           <article class="project-card is-upcoming reveal" id="connectivity" aria-label="Shop Floor Connectivity and MES Integration, in development">
@@ -425,6 +455,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v=2" defer></script>
 </body>
 </html>
